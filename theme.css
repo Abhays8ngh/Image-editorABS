@@ -1,0 +1,43 @@
+:root{
+    /* bg color */
+    --bgcolor-primary:rgb(18, 16, 16);
+    --bgcolor-sec:rgb(34,34,34);
+    --bgcolor-active:rgb(233,233,233);
+    --bgcolor-danger:rgb(198, 18, 18);
+    --bgcolor-sucess:rgb(22, 150, 33);
+    /* text color */
+    --text-primary-color:rgb(237,237,237);
+    --text-secondary-color:rgb(200,200,200);
+    --text-tetritory-color:rgb(150,150,150);
+    --text-active-color:rgb(24 ,24,24);
+    
+    /* padding */
+    --pad-sm:.5rem;
+    --pad-m:1rem;
+    --pad-lg:1.5rem;
+    --pad-xl:2rem;
+    --pad-2xl:4rem;
+    
+    /* margin */
+    --margin-sm:.5rem;
+    --margin-m:1rem;
+    --margin-lg:1.5rem;
+    /* gutter */
+    --gutter-sm:.5rem;
+    --gutter-m:1rem;
+    --gutter-lg:1.5rem;
+    /* font */
+    --font-sm:.875rem;
+    --font-m:1rem;
+    --font-lg:1.125rem;
+    --font-xl:1.25rem;
+    /* border-radius */
+    --font-sm:.2rem;
+    --font-m:.25rem;
+    --font-lg:3rem;
+    --font-xl:4rem;
+
+
+
+
+}
