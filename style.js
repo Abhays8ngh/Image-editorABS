@@ -64,7 +64,8 @@ const filters={
 const filter_container=document.querySelector(".filters");
 const image_canvas=document.querySelector(".image-canvas");
 const image_input=document.querySelector("#ch-image");
-const placeholder=document.querySelector(".placeholder")
+const placeholder=document.querySelector(".placeholder");
+const canvasCxt=image_canvas.getContext("2d");
 
 function createfilter(name, unit,value,min,max){
     const div=document.createElement("div");
@@ -88,5 +89,15 @@ Object.keys(filters).forEach(a=>{
 })
 image_input.addEventListener("change",(e)=>{
     const file=e.target.files[0];
-    console.log('file', file)
+    // console.log('file', file)
+    placeholder.style.display="none"
+    const img=new Image();
+    img.src=URL.createObjectURL(file);
+    console.log(img.src)
+    img.onload=()=>{
+        image_canvas.width=img.width
+        image_canvas.height=img.height
+
+        canvasCxt.drawImage(img,0,0);   
+    }
 })
