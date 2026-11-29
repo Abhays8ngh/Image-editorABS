@@ -61,3 +61,25 @@ const filters={
     }
 
 }
+const filter_container=document.querySelector(".filters")
+
+function createfilter(name, unit,value,min,max){
+    const div=document.createElement("div");
+    div.classList.add("filter");
+    const input=document.createElement("input");
+    input.type="range";
+    input.min=min;
+    input.max=max;
+    input.id=name;
+    const p=document.createElement("p");
+    p.textContent=name;
+    div.appendChild(p);
+    div.appendChild(input);
+    return div;
+}
+Object.keys(filters).forEach(a=>{
+    const filterele=createfilter(a,filters[a].unit,filters[a].value,filters[a].min,filters[a].max);
+   
+   filter_container.appendChild(filterele)
+    
+})
