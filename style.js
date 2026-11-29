@@ -63,7 +63,8 @@ const filters={
 }
 const filter_container=document.querySelector(".filters");
 const image_canvas=document.querySelector(".image-canvas");
-const image_input=document.querySelector(".ch-image");
+const image_input=document.querySelector("#ch-image");
+const placeholder=document.querySelector(".placeholder")
 
 function createfilter(name, unit,value,min,max){
     const div=document.createElement("div");
@@ -84,4 +85,8 @@ Object.keys(filters).forEach(a=>{
    
    filter_container.appendChild(filterele)
     
+})
+image_input.addEventListener("change",(e)=>{
+    const file=e.target.files[0];
+    console.log('file', file)
 })
