@@ -88,7 +88,7 @@ main section .bottom{
 }
 
 .placeholder p{
-    font-size: var(--font-m);
+    font-size: var(--font-lg);
 }
 main section .right h2{
     margin-bottom: 1px;
