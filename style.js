@@ -61,7 +61,9 @@ const filters={
     }
 
 }
-const filter_container=document.querySelector(".filters")
+const filter_container=document.querySelector(".filters");
+const image_canvas=document.querySelector(".image-canvas");
+const image_input=document.querySelector(".ch-image");
 
 function createfilter(name, unit,value,min,max){
     const div=document.createElement("div");
