@@ -84,14 +84,18 @@ main section .bottom{
     opacity: 0.6;
     gap: var(--gutter-m);
 }
+
 .placeholder p{
     font-size: var(--font-m);
+}
+main section .right h2{
+    margin-bottom: 1px;
 }
 main section .right .filters{
     
     display: flex;
     flex-direction: column;
-    gap: var(--gutter-m);
+    gap: var(--gutter-sm);
     
 }
 main section .right .filter{
@@ -114,4 +118,11 @@ main section .right .filter input::-webkit-slider-thumb{
 main section .right .filter input::-webkit-slider-runnable-track{
     height: 2px;
     
+}
+main section {
+    padding: var(--pad-xl);
+    display: flex;
+    gap: var(--gutter-lg);
+    height: 100vh;
+    overflow: hidden;
 }
