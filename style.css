@@ -49,13 +49,15 @@ main section .top{
     color: var(--text-primary-color);
 }
 main section .right{
-    width: 40%;
+    width: 30%;
     background-color:var(--bgcolor-sec);
-    padding: var(--pad-lg);
-    border-radius: var(--font-sm);
+    padding: var(--pad-sm) var(--pad-xl);
+    border-radius: var(--font-m);
     display: flex;
     flex-direction: column;
-    gap: var(--gutter-m);
+    gap: var(--gutter-sm);
+    box-shadow: 0 5px 10px rgba(255, 255, 255, .2);                 
+    
 }
 main section .left{
     display: flex;
@@ -63,13 +65,13 @@ main section .left{
     align-items: center;
     /* justify-content: center; */
     gap: var(--gutter-lg);
-    width: 60%;
+    width: 70%;
 }
 
 main section .bottom{
     background-color:var(--bgcolor-sec);
     width: 100%;
-    padding: var(--pad-2xl);
+    padding: var(--pad-lg);
     aspect-ratio: 5/3;
     border-radius:var(--font-m) ;
 
@@ -95,7 +97,9 @@ main section .right .filters{
     
     display: flex;
     flex-direction: column;
-    gap: var(--gutter-sm);
+    /* gap: var(--gutter-sm); */
+    /* padding: var(--pad-sm); */
+    margin-top:10px ;
     
 }
 main section .right .filter{
@@ -106,6 +110,7 @@ main section .right .filters input{
     outline: none;
     margin-top: var(--margin-sm);
     appearance: none;
+    cursor: pointer;
 }
 main section .right .filter input::-webkit-slider-thumb{
     appearance: none;
@@ -124,5 +129,13 @@ main section {
     display: flex;
     gap: var(--gutter-lg);
     height: 100vh;
-    overflow: hidden;
+    /* overflow: ; */
+    /* object-fit: cover; */
+}
+
+
+canvas{
+    /* background-color: #fff; */
+    max-width: 90%;
+    max-height: 80vh;
 }
