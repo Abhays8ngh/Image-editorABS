@@ -67,7 +67,7 @@ const image_input=document.querySelector("#ch-image");
 const placeholder=document.querySelector(".placeholder");
 const canvasCxt=image_canvas.getContext("2d");
 
-function createfilter(name, unit,value,min,max){
+function createfilter(name, unit="%",value,min,max){
     const div=document.createElement("div");
     div.classList.add("filter");
     const input=document.createElement("input");
@@ -75,15 +75,21 @@ function createfilter(name, unit,value,min,max){
     input.min=min;
     input.max=max;
     input.id=name;
+    input.value = value; // Add this line
+
     const p=document.createElement("p");
     p.textContent=name;
     div.appendChild(p);
     div.appendChild(input);
+    input.addEventListener("input",(e)=>{
+        console.log(input.value);
+        
+    })
     return div;
 }
 Object.keys(filters).forEach(a=>{
     const filterele=createfilter(a,filters[a].unit,filters[a].value,filters[a].min,filters[a].max);
-   
+   console.log('filters[a].value', filters[a].value)
    filter_container.appendChild(filterele)
     
 })
