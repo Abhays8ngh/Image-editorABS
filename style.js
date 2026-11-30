@@ -56,12 +56,19 @@ let filters={
     }
 
 }
+
 const filter_container=document.querySelector(".filters");
+
 const image_canvas=document.querySelector(".image-canvas");
+
 image_canvas.style.display="none"
+
 const image_input=document.querySelector("#ch-image");
+
 const placeholder=document.querySelector(".placeholder");
+
 const reset=document.querySelector("#reset");
+const download=document.querySelector("#download")
 const canvasCxt=image_canvas.getContext("2d");
 
 let file=null;
@@ -196,3 +203,20 @@ applyfilters()
 filter_container.innerHTML="";
 cratefilters()
 })
+download.addEventListener("click",()=>{
+
+    const link=document.createElement("a");
+    if(image==null){
+        alert("please insert a image");
+    }
+else{
+
+    link.download="edited-img.png";
+    
+    link.href=image_canvas.toDataURL()
+    
+    link.click();
+}
+})
+
+
