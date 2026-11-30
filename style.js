@@ -36,7 +36,7 @@ let filters={
         max:100,
         unit:"%"
     },
-    sepia:{
+    speia:{
         value:0,
         min:0,
         max:100,
@@ -134,7 +134,7 @@ function applyfilters(){
     hue-rotate(${filters.hueRotation.value}deg)
     blur(${filters.blur.value}px)
     grayscale(${filters.grayscale.value}%)
-    sepia(${filters.sepia.value}%)
+   sepia(${filters.speia.value}%)
     opacity(${filters.opacity.value}%)
     invert(${filters.invert.value}%)
     `.trim();
@@ -347,6 +347,25 @@ Object.keys(presets).forEach(presetName=>{
     const presetbtn=document.createElement("button");
     presetbtn.classList.add("btn")
     presetbtn.textContent=presetName;
-    presetContainer.appendChild(presetbtn)
+    presetContainer.appendChild(presetbtn);
+    presetbtn.addEventListener("click",()=>{
+
+        const preset=presets[presetName]
+        Object.keys(preset).forEach(filterName=>{
+            console.log("Filter name:", filterName);
+            console.log("Filter object:", filters[filterName]);
+            filters[filterName].value=preset[filterName]
+        })
+        applyfilters();
+    })
 })
 
+window.addEventListener("load", () => {
+
+    const splashScreen = document.querySelector("#splashScreen");
+
+    setTimeout(() => {
+        splashScreen.remove();
+    }, 3800);
+
+});
