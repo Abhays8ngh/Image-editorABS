@@ -36,7 +36,7 @@ let filters={
         max:100,
         unit:"%"
     },
-    speia:{
+    sepia:{
         value:0,
         min:0,
         max:100,
@@ -70,6 +70,7 @@ const placeholder=document.querySelector(".placeholder");
 const reset=document.querySelector("#reset");
 const download=document.querySelector("#download")
 const canvasCxt=image_canvas.getContext("2d");
+const presetContainer=document.querySelector(".preset")
 
 let file=null;
 let image=null;
@@ -133,7 +134,7 @@ function applyfilters(){
     hue-rotate(${filters.hueRotation.value}deg)
     blur(${filters.blur.value}px)
     grayscale(${filters.grayscale.value}%)
-    sepia(${filters.speia.value}%)
+    sepia(${filters.sepia.value}%)
     opacity(${filters.opacity.value}%)
     invert(${filters.invert.value}%)
     `.trim();
@@ -219,4 +220,133 @@ else{
 }
 })
 
+
+const presets = {
+    original: {
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        hueRotation: 0,
+        blur: 0,
+        grayscale: 0,
+        speia: 0,
+        opacity: 100,
+        invert: 0
+    },
+
+    vintage: {
+        brightness: 110,
+        contrast: 90,
+        saturation: 80,
+        hueRotation: 10,
+        blur: 0,
+        grayscale: 0,
+        speia: 45,
+        opacity: 100,
+        invert: 0
+    },
+
+    blackWhite: {
+        brightness: 105,
+        contrast: 120,
+        saturation: 0,
+        hueRotation: 0,
+        blur: 0,
+        grayscale: 100,
+        speia: 0,
+        opacity: 100,
+        invert: 0
+    },
+
+    cinematic: {
+        brightness: 90,
+        contrast: 135,
+        saturation: 115,
+        hueRotation: 190,
+        blur: 0,
+        grayscale: 0,
+        speia: 10,
+        opacity: 100,
+        invert: 0
+    },
+
+    warm: {
+        brightness: 110,
+        contrast: 105,
+        saturation: 125,
+        hueRotation: 10,
+        blur: 0,
+        grayscale: 0,
+        speia: 20,
+        opacity: 100,
+        invert: 0
+    },
+
+    cool: {
+        brightness: 105,
+        contrast: 110,
+        saturation: 110,
+        hueRotation: 200,
+        blur: 0,
+        grayscale: 0,
+        speia: 0,
+        opacity: 100,
+        invert: 0
+    },
+
+    dramatic: {
+        brightness: 85,
+        contrast: 150,
+        saturation: 115,
+        hueRotation: 0,
+        blur: 0,
+        grayscale: 0,
+        speia: 0,
+        opacity: 100,
+        invert: 0
+    },
+
+    faded: {
+        brightness: 115,
+        contrast: 80,
+        saturation: 75,
+        hueRotation: 0,
+        blur: 0,
+        grayscale: 0,
+        speia: 15,
+        opacity: 100,
+        invert: 0
+    },
+
+    dreamy: {
+        brightness: 120,
+        contrast: 90,
+        saturation: 110,
+        hueRotation: 5,
+        blur: 2,
+        grayscale: 0,
+        speia: 10,
+        opacity: 100,
+        invert: 0
+    },
+
+    negative: {
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        hueRotation: 0,
+        blur: 0,
+        grayscale: 0,
+        speia: 0,
+        opacity: 100,
+        invert: 100
+    }
+};
+
+Object.keys(presets).forEach(presetName=>{
+    const presetbtn=document.createElement("button");
+    presetbtn.classList.add("btn")
+    presetbtn.textContent=presetName;
+    presetContainer.appendChild(presetbtn)
+})
 
