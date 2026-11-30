@@ -148,7 +148,7 @@ canvas{
 }
  .btn:hover{
     opacity: .8;
-    background-color: 0 3 5 rgba(245, 245, 245, 0.5);
+    box-shadow: 0 3 5 rgba(245, 245, 245, 0.5);
     /* transform: scale(-1); */
     /* transform: scale3d(.4,.4,.6); */
 }
@@ -164,3 +164,176 @@ canvas{
     transform: scale3d(0.96, 0.96, 0.98);
     box-shadow: 0 2px 6px rgba(99, 102, 241, 0.2);
 } */
+
+
+/* Splash Screen */
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: #03030a;
+    color: white;
+
+    animation: splashFadeOut 0.8s ease 2.8s forwards;
+}
+
+/* Logo */
+.splash-screen img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+
+    filter: hue-rotate(0deg);
+
+    animation:
+        hueAnimation 3s linear infinite,
+        logoEntry 1s ease both;
+
+    filter: drop-shadow(0 0 25px #7545ff);
+}
+
+/* Heading */
+.splash-screen h2 {
+    margin-top: 20px;
+    font-size: 25px;
+    letter-spacing: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #d946ef,
+        #3b82f6,
+        #06b6d4
+    );
+
+    background-clip: text;
+    color: transparent;
+}
+
+/* Subtitle */
+.splash-screen p {
+    color: #888;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+/* Hue Rotation */
+@keyframes hueAnimation {
+    from {
+        filter: hue-rotate(0deg)
+                drop-shadow(0 0 25px #7545ff);
+    }
+
+    to {
+        filter: hue-rotate(360deg)
+                drop-shadow(0 0 25px #7545ff);
+    }
+}
+
+/* Logo Entry */
+@keyframes logoEntry {
+    from {
+        opacity: 0;
+        transform: scale3d(0.4, 0.4, 0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+/* Splash Exit */
+@keyframes splashFadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* Main Website */
+.main-app {
+    opacity: 0;
+    animation: appEntry 0.8s ease 3s forwards;
+}
+
+@keyframes appEntry {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Tablet Responsive */
+@media (max-width: 900px) {
+
+    main section {
+        gap: var(--gutter-md);
+        padding: var(--pad-lg);
+    }
+
+    main section .left {
+        width: 55%;
+    }
+
+    main section .right {
+        width: 45%;
+    }
+
+    canvas {
+        max-width: 100%;
+        max-height: 65vh;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    main section {
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+        padding: var(--pad-md);
+        gap: var(--gutter-lg);
+    }
+
+    main section .left,
+    main section .right {
+        width: 100%;
+    }
+
+    main section .right {
+        padding: var(--pad-lg);
+    }
+
+    main section .bottom {
+        aspect-ratio: 4 / 3;
+        min-height: 220px;
+    }
+
+    canvas {
+        max-width: 100%;
+        max-height: 50vh;
+    }
+
+    main section .top {
+        flex-wrap: wrap;
+        justify-content: center;
+        /* padding-top: var(--pad-md); */
+        margin: 20px;
+    }
+
+    .btn {
+        padding: var(--pad-sm);
+        font-size: 13px;
+    }
+
+    .preset {
+        gap: var(--gutter-sm);
+    }
+}
